@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abnormal Puerperium - Lecture Note</title>
+    
+    <!-- Google Fonts: Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for single file portability) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom Theme Overrides */
+        :root {
+            --bg-dark: #121212;
+            --bg-soft: #1E1E1E;
+            --text-main: #E0E0E0;
+            --text-muted: #B0B0B0;
+            --accent: #FFD700; /* Gold for emphasis */
+            --accent-blue: #4da6ff;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(to bottom, #121212, #1a1a1a);
+            color: var(--text-main);
+            font-family: 'Merriweather', serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography Settings */
+        .lecture-text {
+            font-size: 22px; /* Base for mobile */
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        @media (min-width: 768px) {
+            .lecture-text {
+                font-size: 26px; /* Requested size for desktop */
+                line-height: 2;
+            }
+        }
+
+        h1, h2, h3 {
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 0.5em;
+            letter-spacing: -0.02em;
+        }
+
+        strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4da6ff, #8c52ff);
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Animation Classes */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Button Animation */
+        .vip-btn {
+            background: linear-gradient(45deg, #FF512F, #DD2476);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: pulse-animation 2s infinite;
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(221, 36, 118, 0.6);
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(221, 36, 118, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(221, 36, 118, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(221, 36, 118, 0); }
+        }
+
+        /* Custom Selection Color */
+        ::selection {
+            background: var(--accent-blue);
+            color: #000;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Scroll Progress -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-3xl mx-auto px-6 py-12 md:py-20 flex flex-col items-start gap-8">
+        
+        <!-- Logo Section -->
+        <div class="w-full flex justify-center mb-12 reveal-on-scroll">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="w-48 md:w-64 lg:w-80 object-contain drop-shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-500">
+        </div>
+
+        <!-- Introduction -->
+        <div class="lecture-text w-full">
+            <p class="reveal-on-scroll mb-8">
+                👋 Welcome to this lecture! Right now, we shall dive into a very critical topic in midwifery and obstetrics called the <strong>Abnormal Puerperium</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Imagine the body trying to heal after a huge event like childbirth. Usually, it goes smoothly, but sometimes, things get a little complicated. That’s what we are here to understand. We are going to break down exactly what happens when the healing process hits a roadblock.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Specifically, we are going to look at two major issues: <strong>Sub-Involution</strong> (when the uterus is lazy about shrinking back) and <strong>Post Partum Hemorrhage</strong> (excessive bleeding). Let's get started! 🚀
+            </p>
+
+            <!-- SUB-INVOLUTION -->
+            <h2 class="text-3xl md:text-4xl mt-12 mb-6 text-blue-400 reveal-on-scroll">Sub-Involution</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                First up, let’s talk about <strong>Sub-Involution</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                You know how after a baby is born, the uterus (the womb) is supposed to shrink back down to its normal, small size? Well, Sub-Involution is defined as a <strong>delay of the uterus to return to its pre-gravid (pre-pregnancy) state</strong>. 📉
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Ideally, it should shrink down nice and tight. But in this case, it stays big and bulky. This is usually due to two main culprits: <strong>retained products of conception</strong> (little pieces of placenta left behind) and <strong>infection</strong>.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">⚠️ What Causes This?</p>
+            <p class="reveal-on-scroll mb-8">
+                Basically, anything that interferes with the proper contraction of the uterus can cause this. Think of it like a muscle that can't squeeze tight because something is in the way.
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>🔹 <strong>Full bladder and rectum:</strong> If the bathroom parts are full, they push against the uterus and stop it from shrinking.</li>
+                <li>🔹 <strong>Retained products:</strong> Pieces of the placenta acting like a doorstop.</li>
+                <li>🔹 <strong>Local uterine infection:</strong> Germs making the tissue inflamed.</li>
+                <li>🔹 <strong>Presence of uterine fibroid:</strong> Growths in the uterus.</li>
+                <li>🔹 <strong>Grande multiparity:</strong> If a mom has had many babies (5 or more), her muscles might be a bit tired and stretched out.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">👀 Signs And Symptoms</p>
+            <p class="reveal-on-scroll mb-8">
+                How do you know a woman has sub-involution? Look for these clues:
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>👉 The uterus feels <strong>bulky and soft</strong>.</li>
+                <li>👉 The <strong>Lochia</strong> (the vaginal discharge after birth) is profuse (very heavy) and reddish-brown.</li>
+                <li>👉 The <strong>fundal height</strong> (the top of the uterus) remains stationary for a few days. It doesn't go down as it should.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🏥 Management</p>
+            <p class="reveal-on-scroll mb-8">
+                So, how do we fix this? As a midwife or nurse, you need to be a detective first. 🕵️‍♀️
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                You should <strong>palpate the uterus</strong> to exclude tenderness (pain), which might mean there is an infection. You also need to check the tummy area (suprapubic area) by percussing it to ensure the bladder isn't full. We also need to make sure she isn't constipated.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                We encourage <strong>early ambulation</strong>—basically, getting the patient up and walking around helps things get moving! 🚶‍♀️
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Medically, the doctor might order a course of <strong>Ergometrine 0.5mg orally for 3 days</strong> to help squeeze that uterus. If she is in pain, analgesics like <strong>Panadol (2 tablets)</strong> can be given when necessary. Throughout all this, keep a very close eye on the Lochia.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🩺 Nursing Care</p>
+            <p class="reveal-on-scroll mb-8">
+                Your care plan involves physical care, psychological care (keeping her calm), asepsis (keeping everything germ-free), exercises, ensuring she is breastfeeding adequately (which releases hormones to shrink the uterus!), and eating a good diet. 🥗
+            </p>
+
+            <hr class="border-gray-700 my-12 reveal-on-scroll">
+
+            <!-- PPH -->
+            <p class="reveal-on-scroll mb-8 text-blue-300 font-bold">
+                Okay, let’s now move on to a very serious topic...
+            </p>
+
+            <h2 class="text-3xl md:text-4xl mb-6 text-red-400 reveal-on-scroll">Post Partum Hemorrhage (PPH)</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                This is a big emergency. PPH is defined as <strong>excessive bleeding from the genital tract of 500mls or more after the birth of the baby</strong>. 🩸
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                However, it also counts as PPH if the blood loss is <em>less</em> than 500mls but the patient's condition starts to deteriorate (she gets dizzy, pale, or weak).
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🗂 Classification</p>
+            <p class="reveal-on-scroll mb-8">
+                We categorize PPH based on <em>when</em> it happens:
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>1️⃣ <strong>Primary Post Partum Hemorrhage:</strong> This occurs within the first <strong>24 hours</strong> after delivery.</li>
+                <li>2️⃣ <strong>Secondary Post Partum Hemorrhage:</strong> This happens after 24 hours.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-8">
+                Now, let's zoom in on <strong>Primary PPH</strong> (the one within 24 hours). There are essentially two main types, plus a blood disorder type:
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>🅰️ <strong>Atonic Hemorrhage:</strong> Bleeding from the placental site (where the placenta was attached).</li>
+                <li>🅱️ <strong>Traumatic PPH:</strong> Bleeding from a cut or laceration in the genital tract.</li>
+                <li>🅾️ <strong>Blood Dyscrasia:</strong> A developmental disorder of the blood where it doesn't clot properly.</li>
+            </ul>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+
+            <h3 class="text-2xl md:text-3xl mb-6 text-yellow-400 reveal-on-scroll">Atonic Haemorrhage</h3>
+
+            <p class="reveal-on-scroll mb-8">
+                This is the most common one. "Atonic" means "no tone." The bleeding happens due to the <strong>inability of the uterine muscle to contract effectively</strong>. 🛌
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                When the uterus is atonic, it leads to incomplete separation of the placenta. This prevents the placental site from "retracting" (squeezing shut), so the blood vessels stay open and bleed.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">Why does the uterus become lazy (Atonic)?</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>🔹 <strong>Prolonged labour:</strong> The muscles are just exhausted.</li>
+                <li>🔹 <strong>Prolonged and deep anaesthesia:</strong> Drugs can make the muscles too relaxed.</li>
+                <li>🔹 <strong>Overstretching of the uterus:</strong> If the womb was stretched too much, like in <strong>Polyhydramnios</strong> (too much fluid) or <strong>Multiple pregnancy</strong> (twins/triplets). 👯‍♀️</li>
+                <li>🔹 <strong>Multipara with lax uterine muscles:</strong> Moms who have had many babies.</li>
+                <li>🔹 <strong>Concealed Ante Partum Hemorrhage.</strong></li>
+                <li>🔹 <strong>Precipitate labour:</strong> A rapid expulsion of a large baby.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-8 bg-gray-800 p-6 rounded-lg border-l-4 border-red-500">
+                🚨 <strong>Critical Warning for Midwives:</strong><br><br>
+                One of the commonest causes of PPH is actually the <strong>mismanagement of the 3rd stage of labour</strong>. This is under YOUR control.<br><br>
+                If you conduct labour with a full bladder, or if you start <strong>massaging, kneading, squeezing, and pushing the uterus</strong> too early, you over-stimulate it. This causes irregular contractions and only <em>partial</em> separation of the placenta. That is a recipe for bleeding. Do not fiddle with the uterus!
+            </p>
+
+            <p class="reveal-on-scroll mb-8">
+                Other causes include <strong>Subendometrial Fibroids</strong> (which physically block contraction), <strong>Blood dyscrasia</strong> (clotting disorders like Hypofibrinogenaemia), amniotic fluid embolism, or a missed abortion carried for many weeks.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                We must also consider <strong>Placental Abnormalities</strong>:
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>🔸 <strong>Placenta Accreta:</strong> The placenta digs too deep into the wall.</li>
+                <li>🔸 <strong>Placenta Praevia:</strong> Leading to partial separation.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">😰 Signs & Symptoms of Atonic Hemorrhage</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>🩸 <strong>Bleeding:</strong> May start a few minutes after the baby is born. It often comes out in a sudden <strong>gush</strong>.</li>
+                <li>🎈 <strong>Big Uterus:</strong> It feels higher than the belly button (umbilical level) or just feels large.</li>
+                <li>☁️ <strong>Boggy:</strong> The uterus feels soft, flabby, and distended with no definite outline. It feels like dough.</li>
+                <li>💓 <strong>Rapid Pulse:</strong> Above 90 beats per minute.</li>
+                <li>👻 <strong>Pallor:</strong> The face turns pale.</li>
+                <li>📉 <strong>Collapse:</strong> The patient may faint or go into shock.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-8 text-blue-300 font-bold">
+                Let’s now talk about Management. How do we stop this?
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🛡 Prevention</p>
+            <p class="reveal-on-scroll mb-8">
+                Prevention is better than cure! Treat anaemia during pregnancy. High-risk women (those with previous PPH, big families, fibroids) should deliver in a hospital. manage the second stage of labour well, and ensure slow delivery of the baby.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Always ensure the bladder is empty at the end of the first stage. Manage the 3rd stage well using <strong>CCT (Control Cord Traction)</strong>. If you suspect trouble, set up an Oxytocin drip to run for 1 hour after delivery.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">⚡ Active Management</p>
+            <p class="reveal-on-scroll mb-8">
+                If bleeding happens <strong>before the placenta is delivered</strong>, remember the principle: To control bleeding, the uterus must be <strong>strongly contracted and empty</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Your Goals:</strong><br>
+                1. Stop the bleeding.<br>
+                2. Replace lost fluid.<br>
+                3. Treat circulatory failure (Shock).
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>The Steps:</strong><br>
+                Massage and knead the uterus to make it contract. Deliver the placenta by CCT or the Brandt Andrews method and remove any blood clots. Give an injection of <strong>Ergometrine 0.5mg</strong> or <strong>Syntometrine 1ml i.m.</strong> immediately. Send for medical aid or transfer to a hospital.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                If the placenta won't come out, give Syntometrine 1ml (which is Syntocinon 5 units + Ergometrine 0.5mg). Check for contraction and try CCT again. If it doesn't separate completely, repeat after 10 minutes. Often, that alone controls the hemorrhage.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                If all else fails, a <strong>Manual Removal of the Placenta</strong> has to be performed.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🩸 Bleeding AFTER the Birth of the Placenta</p>
+            <p class="reveal-on-scroll mb-8">
+                What if the placenta is out, but she is still bleeding?
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>1. Massage the uterus until it contracts.</li>
+                <li>2. Empty the bladder.</li>
+                <li>3. Expel blood clots.</li>
+                <li>4. Send for medical aid.</li>
+                <li>5. Give Oxytocin drugs. Syntometrine acts fast. Or <strong>Ergometrine i.v.</strong> (takes 45 seconds) given by Dr. Dext at <strong>40 drops per minute</strong>.</li>
+            </ul>
+            <p class="reveal-on-scroll mb-8">
+                If bleeding <em>still</em> continues, apply <strong>Bimanual Compression</strong> on the placental site to control bleeding until the drugs kick in. Check the clotting time.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                The doctor may need to explore the uterus under General Anesthesia (G.A.) for retained products or trauma. In severe, uncontrollable cases, a <strong>Hysterectomy</strong> (removal of the uterus) might be needed. Blood transfusion is given if necessary.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Important Notes:</strong> Never pack the uterus. Raise the foot of the bed if she is in shock. Insert an indwelling catheter to monitor urine output. Keep meticulous records of pulse (every 15 mins), BP, and respiration. Give analgesics for pain relief.
+            </p>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+
+            <h3 class="text-2xl md:text-3xl mb-6 text-yellow-400 reveal-on-scroll">Traumatic Post Partum Haemorrhage</h3>
+
+            <p class="reveal-on-scroll mb-8">
+                Next, let's look at Traumatic PPH. This is due to lacerations (cuts/tears) of the cervix or upper vaginal wall. Bleeding from the perineum is usually easy to control, but bleeding from the clitoris can be very profuse (heavy). It often happens in abnormal presentations or instrumental deliveries. ✂️
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🔍 Signs & Symptoms</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>👉 Bleeding starts <strong>immediately</strong> after the baby is born.</li>
+                <li>👉 The flow is a <strong>continuous heavy trickle</strong>.</li>
+                <li>👉 Crucially: The <strong>uterus is FIRM and well contracted</strong>. (This is how you distinguish it from Atonic PPH, where the uterus is soft).</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🧵 Treatment</p>
+            <p class="reveal-on-scroll mb-8">
+                We need to suture (stitch) the laceration, usually under General Anesthesia (G.A.).
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                We use a <strong>Sims Ferguson’s speculum</strong> to inspect the area. We use <strong>sponge holding forceps</strong> to hold the cervix—never use a tenaculum, as it will tear the cervix even more! Tie the bleeding points and suture with catgut.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                If you are in a remote area and can't stitch immediately, pack the vagina tightly with a gauze plug to compress the bleeding points. Remove clots and empty the bladder.
+            </p>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+
+            <p class="reveal-on-scroll mb-8 text-blue-300 font-bold">
+                Finally, let's explain the two major procedures we mentioned earlier.
+            </p>
+
+            <h3 class="text-2xl md:text-3xl mb-6 text-purple-400 reveal-on-scroll">Manual Removal of Placenta</h3>
+
+            <p class="reveal-on-scroll mb-8">
+                This is usually done under G.A. First, the vulva is cleaned. The clinician wears a sterile glove and lubricates it with obstetric cream. 🧤
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                The hand is introduced gently into the uterine cavity. The <strong>left hand</strong> controls the fundus (top of the uterus) from the outside on the tummy. The internal hand follows the umbilical cord up to the placenta and finds the edge.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Using the <strong>ulnar border</strong> of the hand (the pinky finger side), the placenta is separated from the uterine wall. The external hand keeps manipulating the uterus. Once you are sure all placenta tissues are removed, withdraw the hand.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                The external hand then massages the uterus to make it contract. <strong>Ergometrine 0.5mg</strong> is given i.v. or i.m. Finally, examine the placenta to make sure it is complete.
+            </p>
+
+            <h3 class="text-2xl md:text-3xl mb-6 text-purple-400 reveal-on-scroll">Bimanual Compression</h3>
+
+            <p class="reveal-on-scroll mb-8">
+                This is a lifesaving technique used to control bleeding until the drugs take effect. Here is how you do it:
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                1. Place the patient in a dorsal position and clean the vulva. Scrub hands and wear gloves.<br>
+                2. Insert the <strong>right hand</strong> into the vagina like a cone, then make it into a <strong>fist</strong>. 👊<br>
+                3. Place the flat part of the fist in the <strong>Anterior vaginal fornix</strong>, pressing against the uterine wall.<br>
+                4. Rest your elbow on the bed between the woman’s thighs for stability.<br>
+                5. Place the <strong>left hand</strong> over the uterus abdominally (on the tummy), with fingers directed towards the cervix.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>The Squeeze:</strong> Bring the uterus forward with your left hand and compress it onto the fist inside the vagina. You are sandwiching the uterus between your two hands. This stops the hemorrhage. 🛑
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Maintain this compression until the uterus is well contracted. It is a tiring procedure, but very effective! Ergometrine may be repeated i.m. to help maintain the contraction.
+            </p>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+            
+            <!-- NEW ADDITIONS START HERE -->
+            
+            <p class="reveal-on-scroll mb-8 text-blue-300 font-bold">
+                Okay, let's now move on to what happens when things go wrong <em>later</em> in the recovery process, or when we encounter other specific complications.
+            </p>
+
+            <h2 class="text-3xl md:text-4xl mb-6 text-red-400 reveal-on-scroll">Secondary Post Partum Hemorrhage</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                We’ve talked about primary bleeding (within 24 hours), but there is also <strong>Secondary PPH</strong>. This is bleeding that occurs <strong>after 24 hours</strong> or more after delivery, anytime within <strong>6 weeks</strong> of delivery. It usually happens around the <strong>10th day</strong>. 🗓️
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">⚠️ Causes</p>
+            <p class="reveal-on-scroll mb-8">
+                Usually, this is due to a <strong>retained fragment of placenta tissue</strong>, chronic membranes, chorionic membranes, or blood clots that didn't get expelled.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                It is frequently complicated by <strong>intrauterine infection</strong> and pyrexia (fever), known as <strong>myometritis</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Sometimes, it happens due to the separation of "septic slough" (dead tissue) from a cervical or vaginal tear, the placenta site, or even a Caesarean Section wound. Rarely, it can come from an infected and sloughing <strong>subendometrial fibromyoma (Fibroid)</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                If it is associated with sepsis (infection), you will usually see fever, <strong>offensive lochia</strong> (bad-smelling discharge), or other evidence of infection. Also, note that the <strong>cervix usually remains open</strong> when something is retained in the uterus.
+            </p>
+            
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🚩 Warning Signs</p>
+            <p class="reveal-on-scroll mb-8">
+                Watch out for <strong>persistent red lochia</strong>. This is a sign that evacuation (cleaning out the uterus) might be needed. Also, look out for a retained succenturiate lobe (an extra lobe of the placenta).
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🏥 Management</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>1. <strong>Ergometrine 0.5mg i.m.</strong> is repeated to help the uterus contract.</li>
+                <li>2. <strong>Digital exploration</strong> of the uterus (using fingers to check inside).</li>
+                <li>3. <strong>Broad-spectrum antibiotics</strong> to fight infection. 💊</li>
+                <li>4. <strong>Careful light curettage</strong> (scraping) to remove tissue—but be very careful to prevent uterine perforation! This is done if bleeding persists.</li>
+                <li>5. In profuse bleeding, perform <strong>bimanual compression</strong> (just like we learned!).</li>
+                <li>6. <strong>Call a Doctor.</strong></li>
+                <li>7. Empty the bladder and save all linens (to estimate blood loss).</li>
+            </ul>
+
+            <h2 class="text-3xl md:text-4xl mt-12 mb-6 text-purple-400 reveal-on-scroll">Vulva Haematoma</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                This is another form of traumatic hemorrhage. It is caused by a rupture leading to a <strong>collection of blood in the connective tissue</strong> of the vulva and vaginal wall. Basically, it's a massive, painful internal bruise/clot. 🟣
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                A small haematoma may be associated with the repair of a medio-lateral episiotomy or laceration.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Signs:</strong> These manifest a few hours after delivery. The woman will complain of <strong>discomfort and pain</strong> in the perineum and/or labia. The skin of the labia becomes thin, and the haematoma may actually bulge into the vagina.
+            </p>
+            
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🩺 Management</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>❄️ Apply a <strong>hot saline pack</strong> (or cold initially to stop bleeding).</li>
+                <li>🔪 <strong>Incision and drainage:</strong> The doctor may cut it open to let the blood out.</li>
+                <li>🧵 Tie the bleeding vessel.</li>
+                <li>🩸 Blood transfusion if bleeding is severe.</li>
+            </ul>
+
+            <h2 class="text-3xl md:text-4xl mt-12 mb-6 text-yellow-400 reveal-on-scroll">Placental Complications</h2>
+
+            <h3 class="text-2xl mt-8 mb-4 text-white reveal-on-scroll">Adherent Placenta</h3>
+            <p class="reveal-on-scroll mb-8">
+                This is when the placenta does not leave the upper segment after <strong>30 minutes</strong> of delivery. Usually, there is <strong>no bleeding</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Important:</strong> The midwife should NOT make an attempt to separate the placenta! Why? Because partial separation will result in severe bleeding. The doctor will do a manual removal under general anesthesia.
+            </p>
+
+            <h3 class="text-2xl mt-8 mb-4 text-white reveal-on-scroll">Retained Placenta</h3>
+            <p class="reveal-on-scroll mb-8">
+                In this case, the placenta <em>has</em> separated but has not been expelled. It's just sitting there.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Causes:</strong> Faulty technique or a <strong>Full Bladder</strong> (remember, a full bladder blocks everything!).
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Treatment:</strong> Empty the bladder, "rub up" (massage) for contractions, and deliver the placenta.
+            </p>
+
+            <h3 class="text-2xl mt-8 mb-4 text-white reveal-on-scroll">Breaking of the Cord</h3>
+            <p class="reveal-on-scroll mb-8">
+                What if the cord snaps? First, check that the uterus is firm. If the placenta is palpable in the vagina (meaning it has separated), use maternal effort (ask her to push) or fundal pressure to deliver it. Be careful to avoid <strong>inversion of the uterus</strong> (turning it inside out!). If possible, do this under anesthesia (Epidural) to avoid shock.
+            </p>
+
+            <h3 class="text-2xl mt-8 mb-4 text-white reveal-on-scroll">Blood Coagulation Disorders</h3>
+            <p class="reveal-on-scroll mb-8">
+                These may occur following severe pre-eclampsia, APH (Ante Partum Hemorrhage), Amniotic fluid embolism, IUD (Intrauterine Death), or sepsis.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Management:</strong> We give fresh blood, platelets, Factor V, X, VII, fresh plasma, and fibrinogen.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Observation following APH:</strong><br>
+                Estimate the lost volume of blood. Check vital signs (pulse, BP) every <strong>15 minutes</strong>. Take the temperature. Palpate the uterus to ensure contraction and observe lochia for normalcy.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Replace I.V. loss but avoid circulatory overload. Keep an accurate <strong>intake and output chart</strong> to assess renal (kidney) functions. The woman should remain in the labour ward until her condition is satisfactory, then move to a comfortable room for 24–48 hours. She should not be discharged home until her Hb (Hemoglobin) is normal. Reassure the woman as necessary. 💖
+            </p>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+
+            <h2 class="text-3xl md:text-4xl mb-6 text-green-400 reveal-on-scroll">Puerperal Pyrexia</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                Let's shift gears from bleeding to fevers. <strong>Puerperal Pyrexia</strong> is defined as a febrile (feverish) condition occurring within <strong>14-21 days</strong> of delivery. 🤒
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                In developed countries and some developing countries, this is a "notifiable condition" (meaning you have to report it to health authorities).
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🦠 Causes</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>🔹 <strong>Genital tract infection.</strong></li>
+                <li>🔹 <strong>Urinary tract infection.</strong></li>
+                <li>🔹 <strong>Incidental causes:</strong> Malaria, amoebic dysentery, typhoid, and pneumonia.</li>
+                <li>🔹 <strong>Breast issues:</strong> Engorgement, mastitis, or breast abscess.</li>
+                <li>🔹 <strong>Thrombotic conditions:</strong> Such as thrombophlebitis and phlebothrombosis.</li>
+                <li>🔹 <strong>Pyrexia of unknown origin:</strong> When no cause can be found.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🔬 Investigation</p>
+            <p class="reveal-on-scroll mb-8">
+                If the patient has dysuria (painful urination), collect a <strong>midstream specimen of urine</strong>. A <strong>high vaginal swab</strong> or cervical swab is cultured to exclude genital tract infection.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Take a blood film for <strong>Malaria parasites</strong> and blood culture in case of septicaemia. Do a chest X-ray and sputum examination if the patient coughs.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">💊 Management</p>
+            <p class="reveal-on-scroll mb-8">
+                The patient should rest in bed. Reduce the temperature by fanning and exposure or <strong>tepid sponging</strong> if the temperature is about <strong>37.9°C</strong>.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                Isolate or "barrier nurse" the patient while investigations are done. Thoroughly examine the breast, chest, throat, and genital tract. Review the type of labour and mode of delivery.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                In Nigeria and other countries where malaria is endemic, anti-malaria drugs such as <strong>Chloroquine 800mg stat</strong>, then <strong>400mg twice daily for 3 days</strong> are given in conjunction with specific treatment after a lab film confirms parasites. Nursing care includes rest, observation, and physical care.
+            </p>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+
+            <h2 class="text-3xl md:text-4xl mb-6 text-blue-500 reveal-on-scroll">Thrombotic Diseases</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                This is when there is a clot formation in the veins, usually of the legs and pelvis.
+            </p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>👉 If there is infection in the vein, it is called <strong>Thrombophlebitis</strong>.</li>
+                <li>👉 If there is NO infection in the vein, it is described as <strong>Phlebothrombosis</strong>.</li>
+            </ul>
+
+            <h3 class="text-2xl mt-8 mb-4 text-white reveal-on-scroll">Thrombophlebitis</h3>
+            <p class="reveal-on-scroll mb-8">
+                This is inflammation at the site of a blood clot. Clots form due to "venous stasis" (blood sitting still) or diminished flow. Remember, clotting factors change during pregnancy due to hormones.
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                <strong>Who is at risk?</strong><br>
+                Women who used contraception before pregnancy, those with jobs where they sit for long periods, obese women, those on prolonged bed rest, or those who had a C-Section. Also, women older than 40, or with anaemia/heart disease.
+            </p>
+
+            <h3 class="text-2xl mt-8 mb-4 text-white reveal-on-scroll">Types of Thrombosis</h3>
+            
+            <p class="reveal-on-scroll mb-2 text-lg text-accent font-bold">1. Superficial Thrombophlebitis</p>
+            <p class="reveal-on-scroll mb-6">
+                It occurs in the superficial veins of the legs. The clot is firmly attached, so it is <strong>not likely to break off</strong> and travel. It occurs 3-4 days post-partum.<br>
+                <strong>Symptoms:</strong> Reddened, warm, swollen area. The vein is palpable and very tender.<br>
+                <strong>Note:</strong> It does not usually require anticoagulant therapy.
+            </p>
+
+            <p class="reveal-on-scroll mb-2 text-lg text-accent font-bold">2. Deep Vein Thrombosis (DVT)</p>
+            <p class="reveal-on-scroll mb-8">
+                This occurs in the large veins, often without inflammation. <strong>Danger!</strong> ⚠️ The clot is much more likely to break off and travel to the lungs, causing a <strong>Pulmonary Embolism</strong>, which is fatal.<br>
+                <strong>Symptoms:</strong> Pain in the area, low-grade fever, swelling, or paleness of the leg.<br>
+                <strong>Homan’s Sign:</strong> Calf pain on dorsiflexion of the foot is a positive sign.<br>
+                <strong>Management:</strong> Ultrasound to confirm. Requires anticoagulants, bed rest, analgesia, and observation. Early diagnosis is key! It takes 4-6 weeks to resolve.
+            </p>
+
+            <hr class="border-gray-800 my-12 reveal-on-scroll w-1/2 mx-auto">
+
+            <h2 class="text-3xl md:text-4xl mb-6 text-pink-400 reveal-on-scroll">Puerperal Psychosis</h2>
+
+            <p class="reveal-on-scroll mb-8">
+                Finally, let's talk about mental health. This is a severe mental illness in the puerperium where the woman <strong>loses contact with reality</strong>. 🧠
+            </p>
+            <p class="reveal-on-scroll mb-8">
+                The incidence is about <strong>1:1000</strong> births. It is more common in Primigravida (first-time moms). Many women experience a mild "maternity blue" (depression), but psychosis is much more severe.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🌧 Predisposing Factors</p>
+            <p class="reveal-on-scroll mb-8">
+                Emotional strain, severe stress in labour, or a history of mental instability in the family. Also, a mal-adjusted personality or gross disharmony at home can make a woman liable to break down. Infection can also lead to confusion.
+            </p>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">👀 Signs and Symptoms</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>👉 <strong>Persistent insomnia</strong> (unable to sleep) – this is an early sign.</li>
+                <li>👉 May refuse meals.</li>
+                <li>👉 Depressed and weepy, or unusually sad/anxious.</li>
+                <li>👉 Sometimes elated and talkative, with confusion or delusions.</li>
+                <li>👉 <strong>Excessive self-doubt:</strong> She may say she hates her husband, the baby, or the nurse.</li>
+                <li>👉 Ideas of guilt or self-blame.</li>
+                <li>👉 <strong>Hallucinations:</strong> Seeing or hearing things that aren't there.</li>
+                <li>👉 <strong>Suicidal tendencies</strong> (danger to self) or danger to the baby.</li>
+                <li>👉 Odd way of handling the baby.</li>
+            </ul>
+
+            <p class="reveal-on-scroll mb-6 text-xl text-gray-400 font-bold">🏥 Management</p>
+            
+            <p class="reveal-on-scroll mb-4 text-lg text-white font-bold">Prevention:</p>
+            <p class="reveal-on-scroll mb-8">
+                Help your patient overcome fear by dispelling false information. Create confidence. Recognize early signs and refer to a doctor. Screen for history of mental illness or undue anxiety in the 1st trimester. Give good care and love! ❤️
+            </p>
+
+            <p class="reveal-on-scroll mb-4 text-lg text-white font-bold">Active Treatment:</p>
+            <ul class="list-none space-y-4 mb-8 reveal-on-scroll">
+                <li>💊 <strong>Sedation:</strong> Chlorpromazine (Largactil) 50mg, Librium 10-20mg.</li>
+                <li>💊 <strong>Barbiturate:</strong> Phenobarbitone 30-60mg.</li>
+                <li>👶 <strong>Take the baby away</strong> for safety.</li>
+                <li>🏠 Isolate in a single room and remove harmful objects.</li>
+                <li>🥗 Encourage eating a nourishing diet.</li>
+                <li>🍼 Suppress lactation if necessary.</li>
+                <li>⚡ Electro-convulsive therapy or Insulin (for hypoglycaemia induction) may be used by specialists.</li>
+                <li>🏥 Transfer to a psychiatric hospital if necessary.</li>
+            </ul>
+            <p class="reveal-on-scroll mb-12">
+                The prognosis (outcome) is usually good if well managed.
+            </p>
+
+            <!-- VIP SECTION (Continuous Flow) -->
+            <div class="w-full mt-12 pt-8 reveal-on-scroll border-t border-dashed border-gray-700">
+                <p class="text-center text-xl mb-6 font-bold text-white">
+                    ✨ Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).
+                </p>
+                
+                <p class="text-center text-lg mb-8 text-gray-300">
+                    For more details click below
+                    <br>
+                    <span class="text-2xl mt-2 block">👇</span>
+                </p>
+
+                <div class="flex justify-center w-full pb-12">
+                    <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn px-10 py-4 rounded-full text-white font-bold text-xl tracking-wide uppercase no-underline flex items-center gap-2">
+                        Click Here
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Interactive Script -->
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Intersection Observer for Pop Animation
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal-on-scroll');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+  </html>
